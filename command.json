@@ -707,6 +707,76 @@
       "commandName": "create_annotation_view",
       "description": "Create drafting views, legends, area plans",
       "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "modify_geometry",
+      "description": "Trim/extend, split, offset, align, join, cut, flip, paint",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "create_opening",
+      "description": "Wall, floor/roof and shaft openings",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "create_architectural_element",
+      "description": "Ref planes, sweeps, slab edges, fascias, gutters, extrusion roofs, foundations, railings, areas, stairs, toposolids",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "edit_sketch",
+      "description": "Read/replace sketch boundaries",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "manage_view_settings",
+      "description": "Callouts, 3D cameras, scope boxes, phases, detail level, visual style",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "collaborate",
+      "description": "Worksharing: sync, reload, relinquish, ownership",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "manage_documents",
+      "description": "Open/save/close documents, copy between projects",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "edit_family",
+      "description": "Edit family types and parameters and reload",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "manage_object_styles",
+      "description": "Object styles and subcategories",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "project_settings",
+      "description": "Units, project info, global parameters, location, design options",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "insert_link",
+      "description": "Link Revit/CAD, import CAD, place images",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "run_revit_command",
+      "description": "Start built-in Revit commands",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "dimension_tools",
+      "description": "Chain dimensions and dimension text overrides",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
+    },
+    {
+      "commandName": "parts_assemblies",
+      "description": "Parts and assemblies",
+      "assemblyPath": "RevitMCPCommandSet/{VERSION}/RevitMCPCommandSet.dll"
     }
   ]
 }
