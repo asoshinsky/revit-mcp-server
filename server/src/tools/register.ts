@@ -139,6 +139,19 @@ import * as WorkflowModelAudit from "./workflow_model_audit.js";
 import * as WorkflowRoomDocumentation from "./workflow_room_documentation.js";
 import * as WorkflowSheetSet from "./workflow_sheet_set.js";
 
+// Extended tools (asoshinsky fork)
+import * as DrawLines from "./draw_lines.js";
+import * as ManageLineStyles from "./manage_line_styles.js";
+import * as PlaceDetailComponent from "./place_detail_component.js";
+import * as CreateRevisionCloud from "./create_revision_cloud.js";
+import * as TagElements from "./tag_elements.js";
+import * as CreateSpotDimension from "./create_spot_dimension.js";
+import * as ManageGroups from "./manage_groups.js";
+import * as ExportViewImage from "./export_view_image.js";
+import * as PickInRevit from "./pick_in_revit.js";
+import * as SetCategoryVisibility from "./set_category_visibility.js";
+import * as CreateAnnotationView from "./create_annotation_view.js";
+
 export async function registerTools(server: McpServer) {
   const modules = [
     { name: "add_prefix_suffix", module: AddPrefixSuffix },
@@ -279,6 +292,17 @@ export async function registerTools(server: McpServer) {
     { name: "workflow_model_audit", module: WorkflowModelAudit },
     { name: "workflow_room_documentation", module: WorkflowRoomDocumentation },
     { name: "workflow_sheet_set", module: WorkflowSheetSet },
+    { name: "draw_lines", module: DrawLines },
+    { name: "manage_line_styles", module: ManageLineStyles },
+    { name: "place_detail_component", module: PlaceDetailComponent },
+    { name: "create_revision_cloud", module: CreateRevisionCloud },
+    { name: "tag_elements", module: TagElements },
+    { name: "create_spot_dimension", module: CreateSpotDimension },
+    { name: "manage_groups", module: ManageGroups },
+    { name: "export_view_image", module: ExportViewImage },
+    { name: "pick_in_revit", module: PickInRevit },
+    { name: "set_category_visibility", module: SetCategoryVisibility },
+    { name: "create_annotation_view", module: CreateAnnotationView },
   ];
 
   for (const { name, module } of modules) {

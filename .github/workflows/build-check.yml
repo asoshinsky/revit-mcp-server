@@ -1,0 +1,23 @@
+name: Build check (Revit 2024)
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Type-check MCP server
+        working-directory: server
+        run: |
+          npm ci
+          npx tsc --noEmit
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build Revit 2024 add-in + command set
+        run: msbuild mcp-servers-for-revit.sln -p:Configuration="Release R24" -restore -v:minimal
