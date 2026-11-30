@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 namespace RevitMCPCommandSet.Commands.Extended
 {
     /// <summary>
-    /// dimension_tools: chain dimension along a line across grids / walls / levels, radial and diameter dimensions on arcs,
+    /// dimension_tools: chain dimension along a line across grids / walls / levels, 
     /// dimension text overrides (prefix, suffix, above, below, value override).
     /// </summary>
     public class DimensionToolsCommand : ExtendedCommandBase
@@ -81,20 +81,7 @@ namespace RevitMCPCommandSet.Commands.Extended
                 }
                 case "radial":
                 case "diameter":
-                {
-                    var el = doc.GetElement(X.Id(X.LongVal(p, "elementId") ?? throw new ArgumentException("elementId (an arc line or curved element) required")));
-                    Reference arcRef = null; Arc arc = null;
-                    if (el is CurveElement ce && ce.GeometryCurve is Arc a1) { arc = a1; arcRef = a1.Reference ?? ce.GeometryCurve.Reference; }
-                    if (arcRef == null)
-                        foreach (var go in el.get_Geometry(new Options { ComputeReferences = true, View = view }))
-                            if (go is Arc a2 && a2.Reference != null) { arc = a2; arcRef = a2.Reference; break; }
-                    if (arcRef == null) return X.Fail("No arc reference found on that element in this view.");
-                    var origin = X.Pt(p["textPoint"]) ?? arc.Evaluate(0.5, true);
-                    var id = X.Tx(doc, action, () => action == "radial"
-                        ? (Element)RadialDimension.Create(doc, view, arcRef, origin, false)
-                        : DiameterDimension.Create(doc, view, arcRef, origin));
-                    return X.Ok($"{action} dimension created.", new { elementId = X.L(id.Id) });
-                }
+                    return X.Fail("Radial/diameter dimension creation is not exposed in the Revit 2024 API. Use run_revit_command with 'RadialDimension' or 'DiameterDimension' and click the arc.");
                 case "override_text":
                 {
                     var ids = X.Longs(p["dimensionIds"]);
