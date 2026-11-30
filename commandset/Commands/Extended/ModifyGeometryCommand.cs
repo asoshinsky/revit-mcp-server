@@ -179,7 +179,7 @@ namespace RevitMCPCommandSet.Commands.Extended
                 {
                     var walls = Many("elementIds").OfType<Wall>().ToList();
                     if (walls.Count == 0) throw new ArgumentException("elementIds must be walls");
-                    int end = (int)(X.Num(p, "end") ?? -1); // 0, 1 or -1 for both
+                    int end = (int)(X.Num(p, "wallEnd") ?? -1); // 0, 1 or -1 for both
                     string mode = X.Str(p, "mode", "disallow").ToLowerInvariant(); // allow | disallow | miter | butt | square_off
                     X.Tx(doc, "Wall joins", () =>
                     {

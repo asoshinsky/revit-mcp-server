@@ -151,6 +151,20 @@ import * as ExportViewImage from "./export_view_image.js";
 import * as PickInRevit from "./pick_in_revit.js";
 import * as SetCategoryVisibility from "./set_category_visibility.js";
 import * as CreateAnnotationView from "./create_annotation_view.js";
+import * as ModifyGeometry from "./modify_geometry.js";
+import * as CreateOpening from "./create_opening.js";
+import * as CreateArchitecturalElement from "./create_architectural_element.js";
+import * as EditSketch from "./edit_sketch.js";
+import * as ManageViewSettings from "./manage_view_settings.js";
+import * as Collaborate from "./collaborate.js";
+import * as ManageDocuments from "./manage_documents.js";
+import * as EditFamily from "./edit_family.js";
+import * as ManageObjectStyles from "./manage_object_styles.js";
+import * as ProjectSettings from "./project_settings.js";
+import * as InsertLink from "./insert_link.js";
+import * as RunRevitCommand from "./run_revit_command.js";
+import * as DimensionTools from "./dimension_tools.js";
+import * as PartsAssemblies from "./parts_assemblies.js";
 
 export async function registerTools(server: McpServer) {
   const modules = [
@@ -303,6 +317,20 @@ export async function registerTools(server: McpServer) {
     { name: "pick_in_revit", module: PickInRevit },
     { name: "set_category_visibility", module: SetCategoryVisibility },
     { name: "create_annotation_view", module: CreateAnnotationView },
+    { name: "modify_geometry", module: ModifyGeometry },
+    { name: "create_opening", module: CreateOpening },
+    { name: "create_architectural_element", module: CreateArchitecturalElement },
+    { name: "edit_sketch", module: EditSketch },
+    { name: "manage_view_settings", module: ManageViewSettings },
+    { name: "collaborate", module: Collaborate },
+    { name: "manage_documents", module: ManageDocuments },
+    { name: "edit_family", module: EditFamily },
+    { name: "manage_object_styles", module: ManageObjectStyles },
+    { name: "project_settings", module: ProjectSettings },
+    { name: "insert_link", module: InsertLink },
+    { name: "run_revit_command", module: RunRevitCommand },
+    { name: "dimension_tools", module: DimensionTools },
+    { name: "parts_assemblies", module: PartsAssemblies },
   ];
 
   for (const { name, module } of modules) {
