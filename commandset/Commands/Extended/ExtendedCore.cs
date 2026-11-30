@@ -160,7 +160,7 @@ namespace RevitMCPCommandSet.Commands.Extended
             return t.Select(v => v.ToString()).Where(s => !string.IsNullOrWhiteSpace(s)).ToList();
         }
 
-        public static ElementId Id(long v) => ElementIdExtensions.FromLong(v);
+        public static ElementId Id(long v) => RevitMCPCommandSet.Utils.ElementIdExtensions.FromLong(v);
         public static long L(ElementId id) => id.GetValue();
 
         /// <summary>Point in mm: {x,y,z} or [x,y,z]. Returns feet.</summary>
