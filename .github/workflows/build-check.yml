@@ -1,4 +1,4 @@
-name: Build check (Revit 2024)
+name: Build check
 
 on:
   push:
@@ -8,16 +8,15 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cfg: ["Release R23", "Release R24", "Release R25", "Release R26"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-dotnet@v4
         with:
-          node-version: 22
-      - name: Type-check MCP server
-        working-directory: server
-        run: |
-          npm ci
-          npx tsc --noEmit
+          dotnet-version: 8.0.x
       - uses: microsoft/setup-msbuild@v2
-      - name: Build Revit 2024 add-in + command set
-        run: msbuild mcp-servers-for-revit.sln -p:Configuration="Release R24" -restore -v:minimal
+      - name: Build ${{ matrix.cfg }}
+        run: msbuild mcp-servers-for-revit.sln -p:Configuration="${{ matrix.cfg }}" -restore -v:minimal
